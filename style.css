@@ -102,12 +102,24 @@ body {
     color: var(--text-color);
 }
 
+#sneggit-button {
+    font-variant: small-caps;
+    font-size: 2em;
+    margin: 10px auto;
+    padding: 15px;
+    width: fit-content;
+    background-color: var(--bg-color-2);
+    border: 2px var(--bg-color-3) solid;
+    border-radius: 45px;
+}
+
 #character-count {
     font-size: .75em;
     font-variant: small-caps;
 }
 
 #capture {
+    display: none;
     margin: 30px auto;
     border: 2px var(--bg-color-3) solid;
 }
@@ -126,4 +138,8 @@ body {
 
 #capture p:last-of-type {
     padding-bottom: 15px;
+}
+
+#canvas {
+    display: none;
 }
