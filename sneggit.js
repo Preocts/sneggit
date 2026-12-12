@@ -2,6 +2,8 @@ const inputRows = "12";
 const inputCols = "79";
 const inputMaxLength = "1000";
 
+const startingInput = "";
+
 const sneggitInput = document.getElementById("sneggit-input");
 const sneggitButton = document.getElementById("sneggit-button");
 const sneggitCountLabel = document.getElementById("sneggit-countLabel");
@@ -9,17 +11,13 @@ const sneggitCapture = document.getElementById("sneggit-capture");
 const sneggitCanvas = document.getElementById("sneggit-canvas");
 
 function clearSneggitInput() {
-    sneggitInput.value = "";
+    sneggitInput.value = startingInput;
     sneggitInput.focus();
     console.debug("Trigger clearSneggitInput");
 }
 
 function sneggitInputUpdate() {
-    var content = ""
-
-    if (this.value != null) {
-        content = this.value;
-    }
+    var content = this.value || "";
 
     sneggitCountLabel.innerText = `${content.length} of ${inputMaxLength} characters`;
 
@@ -39,10 +37,6 @@ function updateSneggitCapture(content) {
 }
 
 function createCanvas() {
-    if (sneggitCapture == null) {
-        console.error("Missing element: 'capture'");
-        return
-    }
     sneggitCapture.style.display = "block";
 
     sneggitCanvas.innerHTML = "";
