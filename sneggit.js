@@ -21,7 +21,7 @@ function updateCharacterCount(currentCount = "0") {
         return;
     }
 
-    characterCount.innerText = `(${currentCount} of ${inputMaxLength})`;
+    characterCount.innerText = `${currentCount} of ${inputMaxLength} characters`;
 }
 
 /**

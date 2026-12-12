@@ -4,10 +4,15 @@
 }
 
 :root {
+    --base-font: sans-serif;
     --text-color: #1C141F;
     --bg-color-1: #F2F2FF;
     --bg-color-2: #E2AFF4;
     --bg-color-3: #A435CD;
+    --bg-color-4: #FCFCFF;
+
+    --canvas-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --canvas-max-width: 800px;
 }
 
 :has(#dark-mode-toggle:checked) {
@@ -15,10 +20,11 @@
     --bg-color-1: #1C141F;
     --bg-color-2: #A435CD;
     --bg-color-3: #E2AFF4;
+    --bg-color-4: #3C343F;
 }
 
 body {
-    font-family: sans-serif;
+    font-family: var(--base-font);
     background-color: var(--bg-color-1);
     color: var(--text-color);
     display: flex;
@@ -71,19 +77,53 @@ body {
 }
 
 .sneggit-body {
-    padding: 50px 20px;
+    padding: 25px 25px;
+    margin: 10px auto;
     text-align: center;
 }
 
-.sneggit-body .content {
-    max-width: 800px;
-}
-
 .sneggit-block {
-    display: block;
+    max-width: var(--canvas-max-width);
 }
 
-.sneggit-body p {
-    font-size: 1.2em;
-    margin-bottom: 30px;
+.sneggit-block label {
+    display: block;
+    font-weight: bold;
+    font-variant: small-caps;
+    font-size: 1.25em;
+}
+
+.sneggit-block textarea {
+    font-family: var(--base-font);
+    text-align: left;
+    font-size: 1em;
+    padding: 10px 10px;
+    background-color: var(--bg-color-4);
+    color: var(--text-color);
+}
+
+#character-count {
+    font-size: .75em;
+    font-variant: small-caps;
+}
+
+#capture {
+    margin: 30px auto;
+    border: 2px var(--bg-color-3) solid;
+}
+
+#capture p {
+    font-family: var(--canvas-font);
+    text-align: left;
+    font-size: 1.35em;
+    padding: 0px 15px;
+}
+
+#capture p:first-of-type {
+    margin-bottom: .5em;
+    padding-top: 15px;
+}
+
+#capture p:last-of-type {
+    padding-bottom: 15px;
 }
