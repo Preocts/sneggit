@@ -113,33 +113,36 @@ body {
     border-radius: 45px;
 }
 
-#character-count {
+#sneggit-countLabel {
     font-size: .75em;
     font-variant: small-caps;
 }
 
-#capture {
-    display: none;
+#sneggit-capture {
+    display: block;
     margin: 30px auto;
+    padding-left: 10%;
+    height: 1080px;
+    width: 1080px;
     border: 2px var(--bg-color-3) solid;
 }
 
-#capture p {
+#sneggit-capture p {
     font-family: var(--canvas-font);
     text-align: left;
     font-size: 1.35em;
     padding: 0px 15px;
 }
 
-#capture p:first-of-type {
+#sneggit-capture p:first-of-type {
     margin-bottom: .5em;
     padding-top: 15px;
 }
 
-#capture p:last-of-type {
+#sneggit-capture p:last-of-type {
     padding-bottom: 15px;
 }
 
-#canvas {
+#sneggit-canvas {
     display: none;
 }
