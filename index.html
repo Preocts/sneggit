@@ -1,13 +1,24 @@
 <html>
   <head>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <label for="sneggit-input">Enter your text here:</label>
-    <textarea id="sneggit-input" placeholder = "Enter your text here..."></textarea>
-    <p id="character-count">(0 of ? characters)</p>
-    <div id="capture"></div>
-    <h1 id="sneggit-button">Click here</h1>
-    <div id="canvas"></div>
+    <header class="sneggit-header">
+      <div class="banner">Sneggit</div>
+      <input type="checkbox" id="dark-mode-toggle" />
+      <label for="dark-mode-toggle" class="toggle"></label>
+    </header>
+
+    <section class="sneggit-body">
+      <div class="sneggit-block">
+        <label for="sneggit-input">Enter your text here:</label>
+        <textarea id="sneggit-input" placeholder = "Enter your text here..."></textarea>
+        <p id="character-count">(0 of ? characters)</p>
+        <div id="capture"></div>
+        <h1 id="sneggit-button">Click here</h1>
+        <div id="canvas"></div>
+      </div>
+    </section>
 
     <script src="html2canvas.min.js"></script>
     <script src="sneggit.js"></script>
