@@ -1,18 +1,14 @@
-const inputMaxLength = "1000";
 const startingInput = "";
 
+let captureLastValue = "";
 const captureFontSizeStep = 0.1;
 const captureFontSizeMax = 12;
 const captureHeightOffset = -100;
 
 
 function sneggitInputUpdate() {
-    let sneggitCountLabel = getElmement("sneggit-countLabel")
     let content = this.value || "";
-
-    sneggitCountLabel.innerText = `${content.length} of ${inputMaxLength} characters`;
-
-    updateSneggitCapture(content);
+    fillSneggitCapture(content);
 }
 
 /**
@@ -29,26 +25,11 @@ function getElmement(elementName) {
 /**
  * 
  * @param {String} content 
-
- */
-function updateSneggitCapture(content) {
-    let sneggitCapture = getElmement("sneggit-capture");
-    let newElement = document.createElement("p");
-
-    newElement.id = "sneggit-text"
-    newElement.innerText = content.slice(0, inputMaxLength - 1);
-
-    sneggitCapture.innerHTML = "";
-    sneggitCapture.appendChild(newElement);
-
-    fillSneggitCapture(content);
-}
-
-/**
- * 
- * @param {String} content 
  */
 function fillSneggitCapture(content) {
+    if (captureLastValue === content) return;
+    captureLastValue = content;
+
     let element = getElmement("sneggit-capture");
 
     let newElement = document.createElement("p");
@@ -77,38 +58,6 @@ function fillSneggitCapture(content) {
     console.debug(`fontSize: ${element.style.fontSize} height: ${height} paddingTop: ${paddingTop}`);
 }
 
-/**
- * 
- * @param {HTMLElement} element 
- * @returns 
- */
-function resizeFont(element) {
-    // must match total vertical margin of sneggit-capture
-    let captureMarginAdjustment = 60;
-    // Some arbatrary space for things
-    let captureBottomMarginPixels = 100;
-
-    element.style.setProperty("--sneggit-capture-font-size", "1em");
-
-    let { height: max_height } = element.getBoundingClientRect();
-    adjustedMaxHeight = max_height - captureBottomMarginPixels;
-    console.debug(`max_height: ${max_height} adjustedMaxHeight: ${adjustedMaxHeight}`);
-
-    let { height } = element.children[0].getBoundingClientRect();
-    adjustedHeight = height + captureMarginAdjustment;
-    console.debug(`height: ${height} adjustedHeight: ${adjustedHeight}`);
-
-    let fontSize = Math.min(adjustedMaxHeight / adjustedHeight, 12) / 1.75;
-    console.debug(`Calculated fontSize: ${fontSize}`);
-
-    element.style.setProperty("--sneggit-capture-font-size", `${fontSize}em`);
-
-    ({ height } = element.children[0].getBoundingClientRect());
-    let centerOffset = Math.abs(Math.floor((adjustedMaxHeight - height) / 2));
-    console.debug(`New top padding calc: ${centerOffset}`)
-    element.style.paddingTop = `${centerOffset}px`;
-}
-
 function createCanvas() {
     let sneggitCapture = getElmement("sneggit-capture");
     let sneggitCanvas = getElmement("sneggit-canvas");
@@ -132,10 +81,9 @@ function initDocument() {
     let sneggitButton = getElmement("sneggit-button");
 
     sneggitInput.value = startingInput;
-    sneggitInput.focus();
-
     sneggitInput.onblur = sneggitInputUpdate;
     sneggitInput.onkeyup = sneggitInputUpdate;
+    sneggitInput.focus();
 
     sneggitButton.onclick = createCanvas;
 }

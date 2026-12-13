@@ -114,11 +114,6 @@ body {
     border-radius: 45px;
 }
 
-#sneggit-countLabel {
-    font-size: .75em;
-    font-variant: small-caps;
-}
-
 #sneggit-capture {
     display: block;
     margin: 30px auto;
