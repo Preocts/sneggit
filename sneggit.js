@@ -14,27 +14,27 @@ let captureLastAuther = "";
  * @param {String} elementName 
  * @returns {HTMLElement}
  */
-function getElmement(elementName) {
+function getElement(elementName) {
     let element = document.getElementById(elementName);
     if (!element) throw new Error(`'${elementName} not found`);
     return element;
 }
 
 function fillSneggitCapture() {
-    let content = getElmement("sneggit-input-text").value || "";
-    let author = getElmement("sneggit-input-author").value || "";
+    let content = getElement("sneggit-input-text").value || "";
+    let author = getElement("sneggit-input-author").value || "";
 
     if (captureLastText === content && captureLastAuther === author) return;
     captureLastText = content;
     captureLastAuther = author;
 
-    let element = getElmement("sneggit-capture");
+    let element = getElement("sneggit-capture");
     let { height: heightMax } = element.getBoundingClientRect();
     heightMax += captureHeightOffset;
     console.debug(`heightMax: ${heightMax}`);
     element.style.display = "block";
 
-    let textElement = getElmement("sneggit-capture-text");
+    let textElement = getElement("sneggit-capture-text");
     textElement.innerText = content;
 
     for (let i = captureFontSizeStep; i <= captureFontSizeMax; i += captureFontSizeStep) {
@@ -51,14 +51,14 @@ function fillSneggitCapture() {
     textElement.style.marginTop = `${marginTop}px`;
     console.debug(`fontSize: ${element.style.fontSize} height: ${height} paddingTop: ${marginTop}`);
 
-    getElmement("sneggit-capture-footer").style.marginTop = `${marginTop}px`;
+    getElement("sneggit-capture-footer").style.marginTop = `${marginTop}px`;
 
-    getElmement("sneggit-capture-author").innerText = author;
+    getElement("sneggit-capture-author").innerText = author;
 }
 
 function createCanvas() {
-    let sneggitCapture = getElmement("sneggit-capture");
-    let sneggitCanvas = getElmement("sneggit-canvas");
+    let sneggitCapture = getElement("sneggit-capture");
+    let sneggitCanvas = getElement("sneggit-canvas");
 
     sneggitCapture.style.display = "block";
 
@@ -75,19 +75,19 @@ function createCanvas() {
 }
 
 function initDocument() {
-    let sneggitInputAuthor = getElmement("sneggit-input-author");
+    let sneggitInputAuthor = getElement("sneggit-input-author");
     sneggitInputAuthor.value = startingAuthor;
     sneggitInputAuthor.onblur = fillSneggitCapture;
     sneggitInputAuthor.onkeyup = fillSneggitCapture;
     sneggitInputAuthor.focus();
 
-    let sneggitInput = getElmement("sneggit-input-text");
+    let sneggitInput = getElement("sneggit-input-text");
     sneggitInput.value = startingInput;
     sneggitInput.onblur = fillSneggitCapture;
     sneggitInput.onkeyup = fillSneggitCapture;
     sneggitInput.focus();
 
-    let sneggitButton = getElmement("sneggit-button");
+    let sneggitButton = getElement("sneggit-button");
     sneggitButton.onclick = createCanvas;
 }
 
