@@ -31,20 +31,13 @@ function fillSneggitCapture(content) {
     captureLastValue = content;
 
     let element = getElmement("sneggit-capture");
-    element.style.display = "block";
-    element.innerHTML = "";
-
-    let textElement = document.createElement("p");
-    textElement.innerText = content;
-    element.appendChild(textElement);
-
-    let footerElement = document.createElement("p");
-    footerElement.innerText = "FooBar";
-    element.appendChild(footerElement);
-
     let { height: heightMax } = element.getBoundingClientRect();
     heightMax += captureHeightOffset;
     console.debug(`heightMax: ${heightMax}`);
+    element.style.display = "block";
+
+    let textElement = getElmement("sneggit-capture-text");
+    textElement.innerText = content;
 
     for (let i = captureFontSizeStep; i <= captureFontSizeMax; i += captureFontSizeStep) {
         textElement.style.fontSize = `${i}em`;
@@ -58,15 +51,18 @@ function fillSneggitCapture(content) {
     let { height: height } = textElement.getBoundingClientRect();
     let marginTop = Math.floor((heightMax - height) / 2);
     textElement.style.marginTop = `${marginTop}px`;
-    footerElement.style.marginTop = `${marginTop}px`;
     console.debug(`fontSize: ${element.style.fontSize} height: ${height} paddingTop: ${marginTop}`);
+
+    getElmement("sneggit-capture-footer").style.marginTop = `${marginTop}px`;
+
+    // element.style.display = "none";
 }
 
 function createCanvas() {
     let sneggitCapture = getElmement("sneggit-capture");
     let sneggitCanvas = getElmement("sneggit-canvas");
 
-    sneggitCapture.style.display = "block";
+    sneggitCapture.style.display = "flex";
 
     sneggitCanvas.innerHTML = "";
 
@@ -77,11 +73,11 @@ function createCanvas() {
     );
 
     sneggitCapture.style.display = "none";
-    sneggitCanvas.style.display = "block";
+    sneggitCanvas.style.display = "flex";
 }
 
 function initDocument() {
-    let sneggitInput = getElmement("sneggit-input");
+    let sneggitInput = getElmement("sneggit-input-text");
     let sneggitButton = getElmement("sneggit-button");
 
     sneggitInput.value = startingInput;

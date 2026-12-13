@@ -13,6 +13,10 @@
 
     --sneggit-capture-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --sneggit-capture-font-size: 1em;
+    --sneggit-capture-padding-left: 80px;
+    --sneggit-capture-padding-right: 40px;
+    --sneggit-capture-author-font-size: 2.25em;
+    --sneggit-capture-watermark-font-size: 1.25em;
 }
 
 :has(#dark-mode-toggle:checked) {
@@ -41,13 +45,17 @@ body {
     transition: background 0.1s;
 }
 
-.banner {
+.sneggit-header p {
     font-size: 1.5em;
     font-weight: bold;
 }
 
 #dark-mode-toggle {
     display: none;
+}
+
+#dark-mode-toggle:checked+.toggle::before {
+    transform: translateX(30px);
 }
 
 .toggle {
@@ -72,38 +80,51 @@ body {
     transition: transform 0.1s;
 }
 
-#dark-mode-toggle:checked+.toggle::before {
-    transform: translateX(30px);
+.sneggit-form {
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 5px;
+    width: 100%;
+    max-width: 1080px;
+    min-width: 350px;
+    text-align: left;
 }
 
-.sneggit-body {
-    padding: 25px 25px;
-    margin: 10px auto;
-    text-align: center;
-}
-
-.sneggit-block {
-    max-width: 800px;
-}
-
-.sneggit-block label {
+.sneggit-form label {
     display: block;
+    box-sizing: border-box;
     font-weight: bold;
     font-variant: small-caps;
     font-size: 1.25em;
+    margin-top: 20px;
+    margin-bottom: 5px;
 }
 
-.sneggit-block textarea {
+.sneggit-form input {
+    box-sizing: border-box;
+    width: 100%;
+    font-size: 1.75em;
+    padding: 10px 10px;
+    font-family: var(--base-font);
+    background-color: var(--bg-color-4);
+    color: var(--text-color);
+}
+
+.sneggit-form textarea {
+    box-sizing: border-box;
     font-family: var(--base-font);
     text-align: left;
     font-size: 1em;
+    height: 15em;
     padding: 10px 10px;
+    width: 100%;
     background-color: var(--bg-color-4);
     color: var(--text-color);
     resize: none;
 }
 
-#sneggit-button {
+.sneggit-form h1 {
     font-variant: small-caps;
     font-size: 2em;
     margin: 10px auto;
@@ -132,22 +153,36 @@ body {
     font-size: var(--sneggit-capture-font-size);
 }
 
-#sneggit-capture p:first-of-type {
-    padding-left: 80px;
-    padding-right: 40px;
+#sneggit-capture-text {
+    padding-left: var(--sneggit-capture-padding-left);
+    padding-right: var(--sneggit-capture-padding-right);
 }
 
-
-#sneggit-capture p:last-of-type {
-    display: inline-block;
+#sneggit-capture-footer {
     box-sizing: border-box;
-    font-size: 2.25em;
+    padding: 0;
+    margin: 0;
+
     width: 1076px;
     height: 96px;
-    border: 1px red solid;
-    vertical-align: middle;
 }
 
+#sneggit-capture-footer p {
+    padding-left: var(--sneggit-capture-padding-left);
+    padding-right: var(--sneggit-capture-padding-right);
+}
+
+#sneggit-capture-author {
+    font-size: var(--sneggit-capture-author-font-size);
+    line-height: var(--sneggit-capture-author-font-size);
+    float: left;
+}
+
+#sneggit-capture-watermark {
+    font-size: var(--sneggit-capture-watermark-font-size);
+    line-height: var(--sneggit-capture-author-font-size);
+    float: right;
+}
 
 #sneggit-canvas {
     display: none;

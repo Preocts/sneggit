@@ -5,21 +5,23 @@
   </head>
   <body>
     <header class="sneggit-header">
-      <div class="banner">Sneggit</div>
+      <p class="banner">Sneggit</p>
       <input type="checkbox" id="dark-mode-toggle" />
       <label for="dark-mode-toggle" class="toggle"></label>
     </header>
 
-    <section class="sneggit-body">
-      <div class="sneggit-block">
-        <label for="sneggit-input">Enter your text here</label>
-        <textarea id="sneggit-input" rows="12" cols="79" placeholder="Don't use a big word when a singularly unloquacious and diminutive linguistic expression will satisfactorily accomplish the contemporary necessity."></textarea>
-        <h1 id="sneggit-button">Render Canvas</h1>
-      </div>
+    <section class="sneggit-form">
+      <label for="sneggit-input-author">Enter an Author</label>
+      <input type="text" placeholder="Eggcellent Author" />
+      <label for="sneggit-input-text">Enter your text here</label>
+      <textarea id="sneggit-input-text" placeholder="Don't use a big word when a singularly unloquacious and diminutive linguistic expression will satisfactorily accomplish the contemporary necessity."></textarea>
+      <h1 id="sneggit-button">Render Canvas</h1>
     </section>
 
-    <div id="sneggit-capture"></div>
-    <div id="sneggit-canvas"></div>
+    <section class="sneggit-capture-preview">
+      <div id="sneggit-capture"><p id="sneggit-capture-text"></p><div id="sneggit-capture-footer"><p id="sneggit-capture-author"></p><p id="sneggit-capture-watermark">Sneggit</p></div></div>
+      <div id="sneggit-canvas"></div>
+    </section>
 
     <script src="html2canvas.min.js"></script>
     <script src="sneggit.js"></script>
