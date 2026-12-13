@@ -121,20 +121,23 @@ body {
 
 #sneggit-capture {
     display: block;
-    height: 1080px;
-    width: 1080px;
     margin: 30px auto;
-    padding-top: 15px;
-    padding-left: 10%;
+    padding-left: 76px;
+
+    height: 1076px;
+    width: 1000px;
+
     white-space: pre-wrap;
     overflow: visible;
+
     border: 2px var(--bg-color-3) solid;
+
     text-align: left;
     font-family: var(--sneggit-capture-font);
     font-size: var(--sneggit-capture-font-size);
 }
 
-#sneggit-capture>* {
+#sneggit-capture p {
     display: inline-block;
 }
 

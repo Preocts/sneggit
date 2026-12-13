@@ -1,6 +1,10 @@
 const inputMaxLength = "1000";
 const startingInput = "";
 
+const captureFontSizeStep = 0.1;
+const captureFontSizeMax = 12;
+const captureHeightOffset = -100;
+
 
 function sneggitInputUpdate() {
     let sneggitCountLabel = getElmement("sneggit-countLabel")
@@ -37,7 +41,40 @@ function updateSneggitCapture(content) {
     sneggitCapture.innerHTML = "";
     sneggitCapture.appendChild(newElement);
 
-    resizeFont(sneggitCapture);
+    fillSneggitCapture(content);
+}
+
+/**
+ * 
+ * @param {String} content 
+ */
+function fillSneggitCapture(content) {
+    let element = getElmement("sneggit-capture");
+
+    let newElement = document.createElement("p");
+    newElement.innerText = content;
+
+    element.style.display = "block";
+    element.innerHTML = "";
+    element.appendChild(newElement);
+
+    let { height: heightMax } = element.getBoundingClientRect();
+    heightMax += captureHeightOffset;
+    console.debug(`heightMax: ${heightMax}`);
+
+    for (let i = captureFontSizeStep; i <= captureFontSizeMax; i += captureFontSizeStep) {
+        element.style.fontSize = `${i}em`;
+        let { height: height } = element.children[0].getBoundingClientRect();
+        if (height >= heightMax) {
+            element.style.fontSize = `${i - captureFontSizeStep}em`;
+            break;
+        }
+    }
+
+    let { height: height } = element.children[0].getBoundingClientRect();
+    let paddingTop = Math.floor((heightMax - height) / 2);
+    element.children[0].style.paddingTop = `${paddingTop}px`;
+    console.debug(`fontSize: ${element.style.fontSize} height: ${height} paddingTop: ${paddingTop}`);
 }
 
 /**
@@ -101,8 +138,6 @@ function initDocument() {
     sneggitInput.onkeyup = sneggitInputUpdate;
 
     sneggitButton.onclick = createCanvas;
-
-    sneggitInputUpdate()
 }
 
 window.onload = initDocument()
