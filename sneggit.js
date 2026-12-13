@@ -1,37 +1,81 @@
-const inputRows = "12";
-const inputCols = "79";
 const inputMaxLength = "1000";
+const startingInput = "";
 
-// const startingInput = "";
-const startingInput = "In dark of the southern pole's winter, the strong winds cutting over the land stirred up a fine, continual spray of ice crystals.The crystals spun through the air, glistening in the bright exterior lights of the large habitat.The building stood above the ground on huge supports anchored to the solid ground deep under the snow.Over the roar of the wind, the constant hum of large machinery filled the otherwise silent landscape.\n\nThe habitat's identification was PacOceanic Environmental Containment and Examination Laboratory Subterranean Research section 11. The occupants of the habitat simply referred to their temporary home as \"the station\" or SR-11. With the world clock reading that the time was currently 03:10 on the sixth day of the month, the station's internal systems were, mostly, on standby.The heavy equipment keeping the station livable hummed away under the level that housed personnel and laboratories.";
-
-const sneggitInput = document.getElementById("sneggit-input");
-const sneggitButton = document.getElementById("sneggit-button");
-const sneggitCountLabel = document.getElementById("sneggit-countLabel");
-const sneggitCapture = document.getElementById("sneggit-capture");
-const sneggitCanvas = document.getElementById("sneggit-canvas");
 
 function sneggitInputUpdate() {
-    var content = this.value || "";
+    let sneggitCountLabel = getElmement("sneggit-countLabel")
+    let content = this.value || "";
 
     sneggitCountLabel.innerText = `${content.length} of ${inputMaxLength} characters`;
 
     updateSneggitCapture(content);
 }
 
-function updateSneggitCapture(content) {
-    sneggitCapture.innerHTML = "";
+/**
+ * 
+ * @param {String} elementName 
+ * @returns {HTMLElement}
+ */
+function getElmement(elementName) {
+    let element = document.getElementById(elementName);
+    if (!element) throw new Error(`'${elementName} not found`);
+    return element;
+}
 
-    var segments = content.trim().split("\n");
-    for (let i = 0; i < segments.length; i++) {
-        var newElement = document.createElement("p");
-        newElement.innerText = segments[i].trim();
-        sneggitCapture.appendChild(newElement);
-        console.debug(`Added new paragraph. ${segments[i].length} characters.`)
-    }
+/**
+ * 
+ * @param {String} content 
+
+ */
+function updateSneggitCapture(content) {
+    let sneggitCapture = getElmement("sneggit-capture");
+    let newElement = document.createElement("p");
+
+    newElement.id = "sneggit-text"
+    newElement.innerText = content.slice(0, inputMaxLength - 1);
+
+    sneggitCapture.innerHTML = "";
+    sneggitCapture.appendChild(newElement);
+
+    resizeFont(sneggitCapture);
+}
+
+/**
+ * 
+ * @param {HTMLElement} element 
+ * @returns 
+ */
+function resizeFont(element) {
+    // must match total vertical margin of sneggit-capture
+    let captureMarginAdjustment = 60;
+    // Some arbatrary space for things
+    let captureBottomMarginPixels = 100;
+
+    element.style.setProperty("--sneggit-capture-font-size", "1em");
+
+    let { height: max_height } = element.getBoundingClientRect();
+    adjustedMaxHeight = max_height - captureBottomMarginPixels;
+    console.debug(`max_height: ${max_height} adjustedMaxHeight: ${adjustedMaxHeight}`);
+
+    let { height } = element.children[0].getBoundingClientRect();
+    adjustedHeight = height + captureMarginAdjustment;
+    console.debug(`height: ${height} adjustedHeight: ${adjustedHeight}`);
+
+    let fontSize = Math.min(adjustedMaxHeight / adjustedHeight, 12) / 1.75;
+    console.debug(`Calculated fontSize: ${fontSize}`);
+
+    element.style.setProperty("--sneggit-capture-font-size", `${fontSize}em`);
+
+    ({ height } = element.children[0].getBoundingClientRect());
+    let centerOffset = Math.abs(Math.floor((adjustedMaxHeight - height) / 2));
+    console.debug(`New top padding calc: ${centerOffset}`)
+    element.style.paddingTop = `${centerOffset}px`;
 }
 
 function createCanvas() {
+    let sneggitCapture = getElmement("sneggit-capture");
+    let sneggitCanvas = getElmement("sneggit-canvas");
+
     sneggitCapture.style.display = "block";
 
     sneggitCanvas.innerHTML = "";
@@ -47,12 +91,12 @@ function createCanvas() {
 }
 
 function initDocument() {
+    let sneggitInput = getElmement("sneggit-input");
+    let sneggitButton = getElmement("sneggit-button");
+
     sneggitInput.value = startingInput;
     sneggitInput.focus();
 
-    sneggitInput.rows = inputRows;
-    sneggitInput.cols = inputCols;
-    sneggitInput.maxLength = inputMaxLength;
     sneggitInput.onblur = sneggitInputUpdate;
     sneggitInput.onkeyup = sneggitInputUpdate;
 

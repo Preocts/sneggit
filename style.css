@@ -11,8 +11,8 @@
     --bg-color-3: #A435CD;
     --bg-color-4: #FCFCFF;
 
-    --canvas-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    --canvas-max-width: 800px;
+    --sneggit-capture-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --sneggit-capture-font-size: 1em;
 }
 
 :has(#dark-mode-toggle:checked) {
@@ -83,7 +83,7 @@ body {
 }
 
 .sneggit-block {
-    max-width: var(--canvas-max-width);
+    max-width: 800px;
 }
 
 .sneggit-block label {
@@ -121,27 +121,21 @@ body {
 
 #sneggit-capture {
     display: block;
-    margin: 30px auto;
-    padding-left: 10%;
     height: 1080px;
     width: 1080px;
-    border: 2px var(--bg-color-3) solid;
-}
-
-#sneggit-capture p {
-    font-family: var(--canvas-font);
-    text-align: left;
-    font-size: 1.35em;
-    padding: 0px 15px;
-}
-
-#sneggit-capture p:first-of-type {
-    margin-bottom: .5em;
+    margin: 30px auto;
     padding-top: 15px;
+    padding-left: 10%;
+    white-space: pre-wrap;
+    overflow: visible;
+    border: 2px var(--bg-color-3) solid;
+    text-align: left;
+    font-family: var(--sneggit-capture-font);
+    font-size: var(--sneggit-capture-font-size);
 }
 
-#sneggit-capture p:last-of-type {
-    padding-bottom: 15px;
+#sneggit-capture>* {
+    display: inline-block;
 }
 
 #sneggit-canvas {
