@@ -31,31 +31,35 @@ function fillSneggitCapture(content) {
     captureLastValue = content;
 
     let element = getElmement("sneggit-capture");
-
-    let newElement = document.createElement("p");
-    newElement.innerText = content;
-
     element.style.display = "block";
     element.innerHTML = "";
-    element.appendChild(newElement);
+
+    let textElement = document.createElement("p");
+    textElement.innerText = content;
+    element.appendChild(textElement);
+
+    let footerElement = document.createElement("p");
+    footerElement.innerText = "FooBar";
+    element.appendChild(footerElement);
 
     let { height: heightMax } = element.getBoundingClientRect();
     heightMax += captureHeightOffset;
     console.debug(`heightMax: ${heightMax}`);
 
     for (let i = captureFontSizeStep; i <= captureFontSizeMax; i += captureFontSizeStep) {
-        element.style.fontSize = `${i}em`;
-        let { height: height } = element.children[0].getBoundingClientRect();
+        textElement.style.fontSize = `${i}em`;
+        let { height: height } = textElement.getBoundingClientRect();
         if (height >= heightMax) {
-            element.style.fontSize = `${i - captureFontSizeStep}em`;
+            textElement.style.fontSize = `${i - captureFontSizeStep}em`;
             break;
         }
     }
 
-    let { height: height } = element.children[0].getBoundingClientRect();
-    let paddingTop = Math.floor((heightMax - height) / 2);
-    element.children[0].style.paddingTop = `${paddingTop}px`;
-    console.debug(`fontSize: ${element.style.fontSize} height: ${height} paddingTop: ${paddingTop}`);
+    let { height: height } = textElement.getBoundingClientRect();
+    let marginTop = Math.floor((heightMax - height) / 2);
+    textElement.style.marginTop = `${marginTop}px`;
+    footerElement.style.marginTop = `${marginTop}px`;
+    console.debug(`fontSize: ${element.style.fontSize} height: ${height} paddingTop: ${marginTop}`);
 }
 
 function createCanvas() {
