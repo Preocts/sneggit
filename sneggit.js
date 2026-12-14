@@ -1,4 +1,4 @@
-const startingAuthor = "Preocts";
+const startingAuthor = "";
 const startingInput = "There was an egg.";
 
 const captureFontSizeStep = 0.1;

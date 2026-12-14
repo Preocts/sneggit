@@ -5,23 +5,56 @@
   </head>
   <body>
     <header class="sneggit-header">
-      <p class="banner">Sneggit</p>
-      <input type="checkbox" id="dark-mode-toggle" />
-      <label for="dark-mode-toggle" class="toggle"></label>
+      <p class="banner largest">Sneggit</p>
     </header>
 
     <section class="sneggit-form">
-      <label for="sneggit-input-author">Enter an Author</label>
-      <input id="sneggit-input-author" type="text" placeholder="Eggcellent Author" />
-      <label for="sneggit-input-text">Enter your text here</label>
-      <textarea id="sneggit-input-text" placeholder="Don't use a big word when a singularly unloquacious and diminutive linguistic expression will satisfactorily accomplish the contemporary necessity."></textarea>
-      <h1 id="sneggit-button">Render Canvas</h1>
-    </section>
+      <label class="large" for="sneggit-input-text">Enter text here:</label>
+      <textarea class="large" id="sneggit-input-text" placeholder="Don't use a big word when a singularly unloquacious and diminutive linguistic expression will satisfactorily accomplish the contemporary necessity."></textarea>
 
+      <div class="sneggit-options">
+        <div>
+          <label class="small" for="sneggit-input-author">Enter an author:</label>
+          <input class="small" id="sneggit-input-author" type="text"/>
+          <label class="small" for="sneggit-input-source">Enter a source:</label>
+          <input class="small" id="sneggit-input-source" type="text"/>
+          <label class="small" for="sneggit-input-font">Font:</label>
+          <input class="small" id="sneggit-input-font" type="text" />
+          <label class="small" for="sneggit-input-width">Canvas width:</label>
+          <input class="small" id="sneggit-input-width" type="text" />
+          <label class="small" for="sneggit-input-height">Canvas height:</label>
+          <input class="small" id="sneggit-input-height" type="text" />
+          <label class="small" for="sneggit-input-padding-left">Canvas left padding:</label>
+          <input class="small" id="sneggit-input-padding-left" type="text" />
+          <label class="small" for="sneggit-input-padding-right">Canvas right padding:</label>
+          <input class="small" id="sneggit-input-padding-right" type="text" />
+        </div>
+        
+        <div>
+          <label class="small" for="sneggit-input-text-color">Text Color:</label>
+          <input class="small" id="sneggit-input-text-color" type="text" />
+          <label class="small" for="sneggit-input-background-color-1">Background Color 1:</label>
+          <input class="small" id="sneggit-input-background-color-1" type="text" />
+          <label class="small" for="sneggit-input-background-color-2">Background Color 2:</label>
+          <input class="small" id="sneggit-input-background-color-2" type="text" />
+          <label class="small" for="sneggit-input-background-color-3">Background Color 3:</label>
+          <input class="small" id="sneggit-input-background-color-3" type="text" />
+          <label class="small" for="sneggit-input-background-color-4">Background Color 4:</label>
+          <input class="small" id="sneggit-input-background-color-4" type="text" />
+        </div>
+      </div>
+        
+      <h1 class="largest" id="sneggit-button">Render Canvas</h1>
+    </section>
+    
     <section class="sneggit-capture-preview">
-      <div id="sneggit-capture"><p id="sneggit-capture-text"></p><div id="sneggit-capture-footer"><p id="sneggit-capture-author"></p><p id="sneggit-capture-watermark">Sneggit</p></div></div>
+      <div id="sneggit-capture"><p id="sneggit-capture-text"></p><div id="sneggit-capture-footer"><p id="sneggit-capture-author"></p><p id="sneggit-capture-watermark"></p></div></div>
       <div id="sneggit-canvas"></div>
     </section>
+
+    <footer class="sneggit-footer small">
+      Written by Preocts: <a href="https://github.com/Preocts/sneggit">Source Code</a>
+    </footer>
 
     <script src="html2canvas.min.js"></script>
     <script src="sneggit.js"></script>

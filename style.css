@@ -21,65 +21,50 @@
     --sneggit-capture-watermark-font-size: 1.25em;
 }
 
-:has(#dark-mode-toggle:checked) {
-    --text-color: #F2F2FF;
-    --bg-color-1: #1C141F;
-    --bg-color-2: #3C343F;
-    --bg-color-3: #A435CD;
-    --bg-color-4: #E2AFF4;
-}
-
 body {
     font-family: var(--base-font);
     background-color: var(--bg-color-1);
     color: var(--text-color);
-    display: flex;
-    flex-direction: column;
-    transition: background 0.1s, color 0.1s;
 }
 
-.sneggit-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.small {
+    font-size: .85em;
+}
+
+.large {
+    font-size: 1.25em;
+}
+
+.larger {
+    font-size: 1.5em;
+}
+
+.largest {
+    font-size: 1.75em;
+}
+
+.sneggit-header,
+.sneggit-footer {
     padding: 20px;
     background: var(--bg-color-3);
-    transition: background 0.1s;
+}
+
+.sneggit-footer {
+    text-align: right;
 }
 
 .sneggit-header p {
-    font-size: 1.5em;
     font-weight: bold;
 }
 
-#dark-mode-toggle {
-    display: none;
+.sneggit-options {
+    display: flex;
+    width: 100%;
 }
 
-#dark-mode-toggle:checked+.toggle::before {
-    transform: translateX(30px);
-}
-
-.toggle {
-    display: inline-block;
-    width: 60px;
-    height: 30px;
-    background: var(--bg-color-1);
-    border-radius: 30px;
-    position: relative;
-    transition: background 0.1s;
-}
-
-.toggle::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 24px;
-    height: 24px;
-    background: var(--bg-color-4);
-    border-radius: 50%;
-    transition: transform 0.1s;
+.sneggit-options div {
+    box-sizing: border-box;
+    width: 50%;
 }
 
 .sneggit-form {
@@ -98,16 +83,14 @@ body {
     box-sizing: border-box;
     font-weight: bold;
     font-variant: small-caps;
-    font-size: 1.25em;
-    margin-top: 20px;
+    margin-top: 5px;
     margin-bottom: 5px;
 }
 
 .sneggit-form input {
     box-sizing: border-box;
-    width: 100%;
-    font-size: 1.75em;
-    padding: 10px 10px;
+    width: 95%;
+    padding: 1% 1%;
     font-family: var(--base-font);
     background-color: var(--bg-color-2);
     color: var(--text-color);
@@ -117,7 +100,6 @@ body {
     box-sizing: border-box;
     font-family: var(--base-font);
     text-align: left;
-    font-size: 1em;
     height: 15em;
     padding: 10px 10px;
     width: 100%;
@@ -126,19 +108,18 @@ body {
     resize: none;
 }
 
-.sneggit-form h1 {
+#sneggit-button {
     font-variant: small-caps;
-    font-size: 2em;
     margin: 10px auto;
     padding: 15px;
     width: fit-content;
     background-color: var(--bg-color-3);
     border: 2px var(--bg-color-4) solid;
     border-radius: 45px;
+    float: unset;
 }
 
 #sneggit-capture {
-    display: block;
     box-sizing: border-box;
     margin: 30px auto;
 
