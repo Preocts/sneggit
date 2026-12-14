@@ -1,5 +1,5 @@
-const startingInput = "";
-const startingAuthor = "";
+const startingAuthor = "Preocts";
+const startingInput = "There was an egg.";
 
 const captureFontSizeStep = 0.1;
 const captureFontSizeMax = 6;
@@ -64,14 +64,18 @@ function createCanvas() {
 
     sneggitCanvas.innerHTML = "";
 
-    html2canvas(sneggitCapture).then(
+    let options = {
+        backgroundColor: sneggitCapture.style.background || "#FFFFFF",
+    }
+
+    html2canvas(sneggitCapture, options).then(
         function (canvas) {
             sneggitCanvas.appendChild(canvas);
         }
     );
 
-    sneggitCapture.style.display = "none";
-    sneggitCanvas.style.display = "block";
+    // sneggitCapture.style.display = "none";
+    sneggitCanvas.style.display = "flex";
 }
 
 function initDocument() {
