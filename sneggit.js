@@ -1,5 +1,19 @@
-const startingAuthor = "";
-const startingInput = "There was an egg.";
+const sneggitFormDefaults = {
+    "sneggit-text": "There was an egg.",
+    "sneggit-author": "Eggcellent Author",
+    "sneggit-source": "sneggit",
+    "sneggit-font": "Segoe UI",
+    "sneggit-width": "1080px",
+    "sneggit-height": "1080px",
+    // "sneggit-border-width": "2px",
+    "sneggit-padding-left": "80px",
+    "sneggit-padding-right": "40px",
+    "sneggit-text-color": "#1C141F",
+    "sneggit-background-color-1": "#F2F2FF",
+    "sneggit-background-color-2": "#FCFCFF",
+    "sneggit-background-color-3": "#E2AFF4",
+    "sneggit-background-color-4": "#A435CD",
+}
 
 const captureFontSizeStep = 0.1;
 const captureFontSizeMax = 6;
@@ -21,12 +35,13 @@ function getElement(elementName) {
 }
 
 function fillSneggitCapture() {
-    let content = getElement("sneggit-input-text").value || "";
-    let author = getElement("sneggit-input-author").value || "";
+    let contentValue = getElement("sneggit-text").value || sneggitFormDefaults["sneggit-text"];
+    let authorValue = getElement("sneggit-author").value || sneggitFormDefaults["sneggit-author"];
+    let sourceValue = getElement("sneggit-source").value || sneggitFormDefaults["sneggit-source"];
 
-    if (captureLastText === content && captureLastAuther === author) return;
-    captureLastText = content;
-    captureLastAuther = author;
+    if (captureLastText === contentValue && captureLastAuther === authorValue) return;
+    captureLastText = contentValue;
+    captureLastAuther = authorValue;
 
     let element = getElement("sneggit-capture");
     let { height: heightMax } = element.getBoundingClientRect();
@@ -35,16 +50,27 @@ function fillSneggitCapture() {
     element.style.display = "block";
 
     let textElement = getElement("sneggit-capture-text");
-    textElement.innerText = content;
+    let authorElement = getElement("sneggit-capture-author");
+    let sourceElement = getElement("sneggit-capture-source");
 
+    textElement.innerText = contentValue;
+    authorElement.innerText = authorValue;
+    sourceElement.innerText = sourceValue;
+
+    let fontSize = 0;
     for (let i = captureFontSizeStep; i <= captureFontSizeMax; i += captureFontSizeStep) {
         textElement.style.fontSize = `${i}em`;
         let { height: height } = textElement.getBoundingClientRect();
+        fontSize = i;
         if (height >= heightMax) {
-            textElement.style.fontSize = `${i - captureFontSizeStep}em`;
+            fontSize = i - captureFontSizeStep
             break;
         }
     }
+
+    textElement.style.fontSize = `${fontSize}em`;
+    authorElement.style.fontSize = `${fontSize / 1.5}em`;
+    sourceElement.style.fontSize = `${(fontSize) / 2}em`;
 
     let { height: height } = textElement.getBoundingClientRect();
     let marginTop = Math.floor((heightMax - height) / 2);
@@ -53,7 +79,7 @@ function fillSneggitCapture() {
 
     getElement("sneggit-capture-footer").style.marginTop = `${marginTop}px`;
 
-    getElement("sneggit-capture-author").innerText = author;
+
 }
 
 function createCanvas() {
@@ -78,15 +104,21 @@ function createCanvas() {
     sneggitCanvas.style.display = "flex";
 }
 
+function setDefaults() {
+    for (const [key, value] of Object.entries(sneggitFormDefaults)) {
+        console.debug(`Default - ${key}: ${value}`);
+        getElement(key).value = value;
+    }
+}
+
 function initDocument() {
-    let sneggitInputAuthor = getElement("sneggit-input-author");
-    sneggitInputAuthor.value = startingAuthor;
+    setDefaults();
+
+    let sneggitInputAuthor = getElement("sneggit-author");
     sneggitInputAuthor.onblur = fillSneggitCapture;
     sneggitInputAuthor.onkeyup = fillSneggitCapture;
-    sneggitInputAuthor.focus();
 
-    let sneggitInput = getElement("sneggit-input-text");
-    sneggitInput.value = startingInput;
+    let sneggitInput = getElement("sneggit-text");
     sneggitInput.onblur = fillSneggitCapture;
     sneggitInput.onkeyup = fillSneggitCapture;
     sneggitInput.focus();

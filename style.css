@@ -17,8 +17,6 @@
     --sneggit-capture-font: 'Segoe UI';
     --sneggit-capture-padding-left: 80px;
     --sneggit-capture-padding-right: 40px;
-    --sneggit-capture-author-font-size: 2.25em;
-    --sneggit-capture-watermark-font-size: 1.25em;
 }
 
 body {
@@ -156,14 +154,11 @@ body {
 }
 
 #sneggit-capture-author {
-    font-size: var(--sneggit-capture-author-font-size);
-    line-height: var(--sneggit-capture-author-font-size);
+    font-weight: bold;
     float: left;
 }
 
-#sneggit-capture-watermark {
-    font-size: var(--sneggit-capture-watermark-font-size);
-    line-height: var(--sneggit-capture-author-font-size);
+#sneggit-capture-source {
     float: right;
 }
 
