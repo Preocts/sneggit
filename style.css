@@ -10,18 +10,22 @@
     --sneggit-padding-left: 80px;
     --sneggit-padding-right: 40px;
 
-    --sneggit-text-color: #1C141F;
-    --sneggit-background-color-1: #F2F2FF;
-    --sneggit-background-color-2: #FCFCFF;
-    --sneggit-background-color-3: #E2AFF4;
-    --sneggit-background-color-4: #A435CD;
+    --sneggit-font-color: #1C141F;
+    --sneggit-foreground-color: #FCFCFF;
+    --sneggit-background-color: #F2F2FF;
+    --sneggit-font-accent-color: #E2AFF4;
+    --sneggit-accent-color: #A435CD;
 
 }
 
 body {
     font-family: sans-serif;
-    background-color: var(--sneggit-background-color-1);
-    color: var(--sneggit-text-color);
+    background-color: var(--sneggit-background-color);
+    color: var(--sneggit-font-accent-color);
+}
+
+a {
+    color: var(--sneggit-font-accent-color);
 }
 
 .small {
@@ -43,7 +47,7 @@ body {
 .sneggit-header,
 .sneggit-footer {
     padding: 20px;
-    background: var(--sneggit-background-color-3);
+    background: var(--sneggit-accent-color);
 }
 
 .sneggit-footer {
@@ -89,8 +93,8 @@ body {
     width: 95%;
     padding: 1% 1%;
     font-family: var(--base-font);
-    background-color: var(--sneggit-background-color-2);
-    color: var(--sneggit-text-color);
+    background-color: var(--sneggit-foreground-color);
+    color: var(--sneggit-font-color);
 }
 
 .sneggit-form textarea {
@@ -100,8 +104,8 @@ body {
     height: 15em;
     padding: 10px 10px;
     width: 100%;
-    background-color: var(--sneggit-background-color-2);
-    color: var(--sneggit-text-color);
+    background-color: var(--sneggit-foreground-color);
+    color: var(--sneggit-font-color);
     resize: none;
 }
 
@@ -110,8 +114,9 @@ body {
     margin: 10px auto;
     padding: 15px;
     width: fit-content;
-    background-color: var(--sneggit-background-color-3);
-    border: 2px var(--sneggit-background-color-4) solid;
+    background-color: var(--sneggit-accent-color);
+    color: var(--sneggit-font-accent-color);
+    border: 2px var(--sneggit-font-accent-color) solid;
     border-radius: 45px;
     float: unset;
 }
@@ -126,10 +131,12 @@ body {
     white-space: pre-wrap;
     overflow: hidden;
 
-    background-color: var(--sneggit-background-color-2);
+    background-color: var(--sneggit-foreground-color);
 
     text-align: left;
     font-family: var(--sneggit-font);
+    color: var(--sneggit-font-color);
+    border-radius: 10px;
 }
 
 #sneggit-capture-text {

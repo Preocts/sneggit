@@ -10,11 +10,36 @@ const sneggitRootDefaults = {
     "sneggit-padding-left": "80px",
     "sneggit-padding-right": "40px",
 
-    "sneggit-text-color": "#1C141F",
-    "sneggit-background-color-1": "#F2F2FF",
-    "sneggit-background-color-2": "#FCFCFF",
-    "sneggit-background-color-3": "#E2AFF4",
-    "sneggit-background-color-4": "#A435CD",
+    // Default Light
+    "sneggit-font-color": "#7174F1",
+    "sneggit-foreground-color": "#F5F5F4",
+    "sneggit-background-color": "#FFFFFF",
+    "sneggit-font-accent-color": "#000000",
+    "sneggit-accent-color": "#F6F5FF",
+
+    // Default Dark
+    // "sneggit-font-color": "#D2D1D1",
+    // "sneggit-foreground-color": "#292524",
+    // "sneggit-background-color": "#1C1917",
+    // "sneggit-font-accent-color": "#FFFFFF",
+    // "sneggit-accent-color": "#55556C",
+
+    // "sneggit-font-color": "#23202e",
+    // "sneggit-font-accent-color": "#ffffff",
+    // "sneggit-background-color": "#55688A",
+    // "sneggit-accent-color": "#55688A",
+    // "sneggit-foreground-color": "#DDE1E8",
+
+    // "sneggit-font-color": "#23202e",
+    // "sneggit-font-accent-color": "#b23a54",
+    // "sneggit-background-color": "#f5f1e8",
+    // "sneggit-accent-color": "#e0e6da",
+    // "sneggit-foreground-color": "#fefbf6",
+
+    // "sneggit-background-color": "#F2F2FF",
+    // "sneggit-foreground-color": "#FCFCFF",
+    // "sneggit-font-accent-color": "#E2AFF4",
+    // "sneggit-accent-color": "#A435CD",
 }
 
 const captureFontSizeStep = 0.1;
