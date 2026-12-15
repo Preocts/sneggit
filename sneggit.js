@@ -2,12 +2,15 @@ const sneggitFormDefaults = {
     "sneggit-text": "There was an egg.",
     "sneggit-author": "Eggcellent Author",
     "sneggit-source": "sneggit",
+}
+const sneggitRootDefaults = {
     "sneggit-font": "Segoe UI",
     "sneggit-width": "1080px",
     "sneggit-height": "1080px",
-    // "sneggit-border-width": "2px",
+    "sneggit-border-width": "2px",
     "sneggit-padding-left": "80px",
     "sneggit-padding-right": "40px",
+
     "sneggit-text-color": "#1C141F",
     "sneggit-background-color-1": "#F2F2FF",
     "sneggit-background-color-2": "#FCFCFF",
@@ -106,8 +109,19 @@ function createCanvas() {
 
 function setDefaults() {
     for (const [key, value] of Object.entries(sneggitFormDefaults)) {
-        console.debug(`Default - ${key}: ${value}`);
         getElement(key).value = value;
+        console.debug(`formDefault - ${key}: ${value}`);
+    }
+
+    for (const [key, value] of Object.entries(sneggitRootDefaults)) {
+        let element = getElement(key);
+        element.value = value;
+        console.debug(`rootDefault: ${key}:${value}`);
+
+        let rootKey = `--${key}`;
+        document.documentElement.style.setProperty(rootKey, value);
+        let rootStyles = getComputedStyle(document.documentElement);
+        console.debug(`documentElement: ${rootKey}:${rootStyles.getPropertyValue(rootKey)}`);
     }
 }
 

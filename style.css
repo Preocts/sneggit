@@ -4,25 +4,25 @@
 }
 
 :root {
-    --base-font: sans-serif;
-    --text-color: #1C141F;
-    --bg-color-1: #F2F2FF;
-    --bg-color-2: #FCFCFF;
-    --bg-color-3: #E2AFF4;
-    --bg-color-4: #A435CD;
+    --sneggit-font: 'Segoe UI';
+    --sneggit-width: 1080px;
+    --sneggit-height: 1080px;
+    --sneggit-border-width: 2px;
+    --sneggit-padding-left: 80px;
+    --sneggit-padding-right: 40px;
 
-    --sneggit-capture-width: 1080px;
-    --sneggit-capture-height: 1080px;
-    --sneggit-capture-border-width: 2px;
-    --sneggit-capture-font: 'Segoe UI';
-    --sneggit-capture-padding-left: 80px;
-    --sneggit-capture-padding-right: 40px;
+    --sneggit-text-color: #1C141F;
+    --sneggit-background-color-1: #F2F2FF;
+    --sneggit-background-color-2: #FCFCFF;
+    --sneggit-background-color-3: #E2AFF4;
+    --sneggit-background-color-4: #A435CD;
+
 }
 
 body {
-    font-family: var(--base-font);
-    background-color: var(--bg-color-1);
-    color: var(--text-color);
+    font-family: sans-serif;
+    background-color: var(--sneggit-background-color-1);
+    color: var(--sneggit-text-color);
 }
 
 .small {
@@ -44,7 +44,7 @@ body {
 .sneggit-header,
 .sneggit-footer {
     padding: 20px;
-    background: var(--bg-color-3);
+    background: var(--sneggit-background-color-3);
 }
 
 .sneggit-footer {
@@ -90,8 +90,8 @@ body {
     width: 95%;
     padding: 1% 1%;
     font-family: var(--base-font);
-    background-color: var(--bg-color-2);
-    color: var(--text-color);
+    background-color: var(--sneggit-background-color-2);
+    color: var(--sneggit-text-color);
 }
 
 .sneggit-form textarea {
@@ -101,8 +101,8 @@ body {
     height: 15em;
     padding: 10px 10px;
     width: 100%;
-    background-color: var(--bg-color-2);
-    color: var(--text-color);
+    background-color: var(--sneggit-background-color-2);
+    color: var(--sneggit-text-color);
     resize: none;
 }
 
@@ -111,8 +111,8 @@ body {
     margin: 10px auto;
     padding: 15px;
     width: fit-content;
-    background-color: var(--bg-color-3);
-    border: 2px var(--bg-color-4) solid;
+    background-color: var(--sneggit-background-color-3);
+    border: 2px var(--sneggit-background-color-4) solid;
     border-radius: 45px;
     float: unset;
 }
@@ -121,22 +121,22 @@ body {
     box-sizing: border-box;
     margin: 30px auto;
 
-    height: var(--sneggit-capture-height);
-    width: var(--sneggit-capture-width);
+    height: var(--sneggit-height);
+    width: var(--sneggit-width);
 
     white-space: pre-wrap;
     overflow: hidden;
 
-    background-color: var(--bg-color-2);
-    border: var(--sneggit-capture-border-width) var(--bg-color-3) solid;
+    background-color: var(--sneggit-background-color-2);
+    border: var(--sneggit-border-width) var(--sneggit-background-color-3) solid;
 
     text-align: left;
-    font-family: var(--sneggit-capture-font);
+    font-family: var(--sneggit-font);
 }
 
 #sneggit-capture-text {
-    padding-left: var(--sneggit-capture-padding-left);
-    padding-right: var(--sneggit-capture-padding-right);
+    padding-left: var(--sneggit-padding-left);
+    padding-right: var(--sneggit-padding-right);
 }
 
 #sneggit-capture-footer {
@@ -144,13 +144,13 @@ body {
     padding: 0;
     margin: 0;
 
-    width: calc(var(--sneggit-capture-width) - var(--sneggit-capture-border-width));
-    height: calc(100 - var(--sneggit-capture-border-width));
+    width: calc(var(--sneggit-width) - var(--sneggit-border-width));
+    height: calc(100 - var(--sneggit-border-width));
 }
 
 #sneggit-capture-footer p {
-    padding-left: var(--sneggit-capture-padding-left);
-    padding-right: var(--sneggit-capture-padding-right);
+    padding-left: var(--sneggit-padding-left);
+    padding-right: var(--sneggit-padding-right);
 }
 
 #sneggit-capture-author {
