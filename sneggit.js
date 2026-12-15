@@ -7,7 +7,6 @@ const sneggitRootDefaults = {
     "sneggit-font": "Segoe UI",
     "sneggit-width": "1080px",
     "sneggit-height": "1080px",
-    "sneggit-border-width": "2px",
     "sneggit-padding-left": "80px",
     "sneggit-padding-right": "40px",
 
