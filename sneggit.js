@@ -4,7 +4,7 @@ const sneggitFormDefaults = {
     "sneggit-source": "sneggit",
 }
 const sneggitRootDefaults = {
-    "sneggit-font": "Segoe UI",
+    "sneggit-font": "Corbel",
     "sneggit-width": "1080px",
     "sneggit-height": "1080px",
     "sneggit-padding-left": "80px",
@@ -13,7 +13,7 @@ const sneggitRootDefaults = {
     // Default Light
     "sneggit-font-color": "#7174F1",
     "sneggit-foreground-color": "#F5F5F4",
-    "sneggit-background-color": "#FFFFFF",
+    "sneggit-background-color": "#FCFCFC",
     "sneggit-font-accent-color": "#000000",
     "sneggit-accent-color": "#F6F5FF",
 
