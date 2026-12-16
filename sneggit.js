@@ -41,6 +41,24 @@ const sneggitValues = {
     // "sneggit-accent-color": "#A435CD",
 }
 
+const formTriggers = {
+    "sneggit-button": createCanvas,
+    "sneggit-text": updateCapture,
+    "sneggit-author": updateCaptureWithUrl,
+    "sneggit-source": updateCaptureWithUrl,
+    "sneggit-font": updatePageValueWithUrl,
+    "sneggit-width": updatePageValueWithUrl,
+    "sneggit-height": updatePageValueWithUrl,
+    "sneggit-padding-left": updatePageValueWithUrl,
+    "sneggit-padding-right": updatePageValueWithUrl,
+    "sneggit-font-color": updatePageValueWithUrl,
+    "sneggit-foreground-color": updatePageValueWithUrl,
+    "sneggit-background-color": updatePageValueWithUrl,
+    "sneggit-font-accent-color": updatePageValueWithUrl,
+    "sneggit-accent-color": updatePageValueWithUrl,
+
+}
+
 const captureFontSizeStep = 0.1;
 const captureFontSizeMax = 6;
 const captureHeightOffset = -100;
@@ -48,6 +66,7 @@ const captureHeightOffset = -100;
 // Some mutable globals, because I like chaos
 let captureLastText = "";
 let captureLastAuther = "";
+let captureLastSource = "";
 
 /**
  * 
@@ -61,13 +80,14 @@ function getElement(elementName) {
 }
 
 function fillSneggitCapture() {
-    let contentValue = getElement("sneggit-text").value || sneggitValues["sneggit-text"];
-    let authorValue = getElement("sneggit-author").value || sneggitValues["sneggit-author"];
-    let sourceValue = getElement("sneggit-source").value || sneggitValues["sneggit-source"];
+    let contentValue = getElement("sneggit-text").value;
+    let authorValue = getElement("sneggit-author").value;
+    let sourceValue = getElement("sneggit-source").value;
 
-    if (captureLastText === contentValue && captureLastAuther === authorValue) return;
+    if (captureLastText === contentValue && captureLastAuther === authorValue && captureLastSource === sourceValue) return;
     captureLastText = contentValue;
     captureLastAuther = authorValue;
+    captureLastSource = sourceValue;
 
     let element = getElement("sneggit-capture");
     let { height: heightMax } = element.getBoundingClientRect();
@@ -130,23 +150,29 @@ function createCanvas() {
     sneggitCanvas.style.display = "flex";
 }
 
-function getQueryParameters() {
+function updateValuesFromQuery() {
     let url = (new URL(document.location)).searchParams;
     let params = {};
     for (const [key, value] of url.entries()) {
         params[key] = value;
     }
-    return params;
+
+    for (const [key, value] of Object.entries(sneggitValues)) {
+        sneggitValues[key] = params[key] || value;
+    }
+    console.debug(sneggitValues);
 }
 
-function setPageValues() {
-    params = getQueryParameters();
-
-    let values = { ...sneggitValues, ...params };
-
-    for (const [key, value] of Object.entries(values)) {
+function updateValuesFromForm() {
+    for (const [key, value] of Object.entries(sneggitValues)) {
         let element = getElement(key);
-        sneggitValues[key] = value;
+        sneggitValues[key] = element.value;
+    }
+}
+
+function updatePageValues() {
+    for (const [key, value] of Object.entries(sneggitValues)) {
+        let element = getElement(key);
         element.value = value;
         console.debug(`rootDefault: ${key}:${value}`);
 
@@ -155,7 +181,7 @@ function setPageValues() {
     }
 }
 
-function updateUrlSearch() {
+function updateUrlQuery() {
     let path = window.location.pathname;
     let params = new URLSearchParams(window.location.search);
     let hash = window.location.hash;
@@ -172,21 +198,35 @@ function updateUrlSearch() {
     // window.history.replaceState({}, '', );
 }
 
+function updateCapture() {
+    console.debug("updateCapture");
+    fillSneggitCapture();
+}
+
+function updateCaptureWithUrl() {
+    console.debug("updateCaptureWithUrl");
+    updateValuesFromForm();
+    updateUrlQuery();
+    fillSneggitCapture();
+}
+
+function updatePageValueWithUrl() {
+    console.debug("updateUrl");
+    updateValuesFromForm();
+    updateUrlQuery();
+    updatePageValues();
+}
+
 function initDocument() {
-    setPageValues();
-    updateUrlSearch();
+    updateValuesFromQuery();
+    updatePageValues();
+    updateUrlQuery();
 
-    let sneggitInputAuthor = getElement("sneggit-author");
-    sneggitInputAuthor.onblur = fillSneggitCapture;
-    sneggitInputAuthor.onkeyup = fillSneggitCapture;
-
-    let sneggitInput = getElement("sneggit-text");
-    sneggitInput.onblur = fillSneggitCapture;
-    sneggitInput.onkeyup = fillSneggitCapture;
-    sneggitInput.focus();
-
-    let sneggitButton = getElement("sneggit-button");
-    sneggitButton.onclick = createCanvas;
+    for (const [elementName, func] of Object.entries(formTriggers)) {
+        let element = getElement(elementName);
+        element.onblur = func;
+        element.onkeyup = func;
+    }
 }
 
 window.onload = initDocument()
