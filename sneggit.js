@@ -1,9 +1,8 @@
-const sneggitFormDefaults = {
+const sneggitValues = {
     "sneggit-text": "There was an egg.",
     "sneggit-author": "Eggcellent Author",
     "sneggit-source": "sneggit",
-}
-const sneggitRootDefaults = {
+
     "sneggit-font": "Corbel",
     "sneggit-width": "1080px",
     "sneggit-height": "1080px",
@@ -62,9 +61,9 @@ function getElement(elementName) {
 }
 
 function fillSneggitCapture() {
-    let contentValue = getElement("sneggit-text").value || sneggitFormDefaults["sneggit-text"];
-    let authorValue = getElement("sneggit-author").value || sneggitFormDefaults["sneggit-author"];
-    let sourceValue = getElement("sneggit-source").value || sneggitFormDefaults["sneggit-source"];
+    let contentValue = getElement("sneggit-text").value || sneggitValues["sneggit-text"];
+    let authorValue = getElement("sneggit-author").value || sneggitValues["sneggit-author"];
+    let sourceValue = getElement("sneggit-source").value || sneggitValues["sneggit-source"];
 
     if (captureLastText === contentValue && captureLastAuther === authorValue) return;
     captureLastText = contentValue;
@@ -131,26 +130,51 @@ function createCanvas() {
     sneggitCanvas.style.display = "flex";
 }
 
-function setDefaults() {
-    for (const [key, value] of Object.entries(sneggitFormDefaults)) {
-        getElement(key).value = value;
-        console.debug(`formDefault - ${key}: ${value}`);
+function getQueryParameters() {
+    let url = (new URL(document.location)).searchParams;
+    let params = {};
+    for (const [key, value] of url.entries()) {
+        params[key] = value;
     }
+    return params;
+}
 
-    for (const [key, value] of Object.entries(sneggitRootDefaults)) {
+function setPageValues() {
+    params = getQueryParameters();
+
+    let values = { ...sneggitValues, ...params };
+
+    for (const [key, value] of Object.entries(values)) {
         let element = getElement(key);
+        sneggitValues[key] = value;
         element.value = value;
         console.debug(`rootDefault: ${key}:${value}`);
 
         let rootKey = `--${key}`;
         document.documentElement.style.setProperty(rootKey, value);
-        let rootStyles = getComputedStyle(document.documentElement);
-        console.debug(`documentElement: ${rootKey}:${rootStyles.getPropertyValue(rootKey)}`);
     }
 }
 
+function updateUrlSearch() {
+    let path = window.location.pathname;
+    let params = new URLSearchParams(window.location.search);
+    let hash = window.location.hash;
+
+    for (const [key, value] of Object.entries(sneggitValues)) {
+        if (key === "sneggit-text") continue;
+        params.set(key, value);
+    }
+
+    console.debug(`New search: ${params.toString()}`);
+
+    history.replaceState({}, '', `${path}?${params.toString()}${hash}`);
+
+    // window.history.replaceState({}, '', );
+}
+
 function initDocument() {
-    setDefaults();
+    setPageValues();
+    updateUrlSearch();
 
     let sneggitInputAuthor = getElement("sneggit-author");
     sneggitInputAuthor.onblur = fillSneggitCapture;
